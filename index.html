@@ -1,0 +1,981 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOD OFFICIAL - Elite Point Blank Clan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --blood-red: #8b0000;
+            --gold: #ffd700;
+            --dark-red: #5a0000;
+            --gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--black);
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Loading Animation */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading-container {
+            text-align: center;
+        }
+
+        .loading-logo {
+            font-size: 3.5rem;
+            color: var(--blood-red);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--blood-red);
+            letter-spacing: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 10px;
+            background-color: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blood-red), var(--gold));
+            border-radius: 5px;
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 15px var(--blood-red); }
+            50% { text-shadow: 0 0 25px var(--blood-red), 0 0 35px var(--gold); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--blood-red);
+            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--blood-red);
+            text-shadow: 0 0 10px var(--blood-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+            background-color: rgba(139, 0, 0, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(139, 0, 0, 0.15) 0%, rgba(10, 10, 10, 1) 70%);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 5% 50px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .clan-name {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 0 20px var(--blood-red), 0 0 40px var(--blood-red);
+            letter-spacing: 8px;
+            animation: zoomIn 1s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .tagline {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-discord {
+            background-color: #5865F2;
+            color: white;
+            box-shadow: 0 0 15px #5865F2;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 0 15px #25D366;
+        }
+
+        .btn-register {
+            background-color: var(--blood-red);
+            color: white;
+            box-shadow: 0 0 15px var(--blood-red);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px currentColor;
+        }
+
+        /* Sections Common */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blood-red), var(--gold));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--gray);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .about-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .about-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .clan-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--blood-red);
+        }
+
+        /* Registration Section */
+        .registration {
+            background-color: var(--black);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: 15px;
+            padding: 50px;
+            border: 2px solid var(--blood-red);
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .form-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--blood-red);
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--blood-red);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-red);
+            box-shadow: 0 0 20px var(--blood-red);
+            transform: translateY(-3px);
+        }
+
+        /* Success Notification */
+        .notification {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.5s ease;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .notification p {
+            font-size: 0.9rem;
+        }
+
+        /* Community Section */
+        .community {
+            background-color: var(--gray);
+            text-align: center;
+        }
+
+        .community-text {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.3rem;
+        }
+
+        .community-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .pulse {
+            animation: pulseEffect 2s infinite;
+        }
+
+        @keyframes pulseEffect {
+            0%, 100% { box-shadow: 0 0 15px currentColor; }
+            50% { box-shadow: 0 0 25px currentColor; }
+        }
+
+        /* Social Media Section */
+        .social-media {
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .social-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--gray);
+            color: white;
+            font-size: 2.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) translateY(-10px);
+            box-shadow: 0 0 20px currentColor;
+            border-color: currentColor;
+        }
+
+        .icon-discord { color: #5865F2; }
+        .icon-whatsapp { color: #25D366; }
+        .icon-tiktok { color: #000000; }
+        .icon-instagram { color: #E4405F; }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 50px 5% 30px;
+            border-top: 2px solid var(--blood-red);
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .footer-logo span {
+            color: var(--blood-red);
+            text-shadow: 0 0 10px var(--blood-red);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            color: #aaa;
+            width: 100%;
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 992px) {
+            .clan-name {
+                font-size: 3.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .about-text, .about-image {
+                width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .clan-name {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .form-container {
+                padding: 30px;
+            }
+            
+            .social-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .hero {
+                padding-top: 150px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .community-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-icons {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">GOD OFFICIAL</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p style="margin-top: 20px; font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">LOADING CLAN DATA...</p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">GOD<span>OFFICIAL</span></a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Clan</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#social">Social Media</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="clan-name">GOD OFFICIAL</h1>
+            <p class="tagline">"One Clan, One God, No Mercy"</p>
+            <div class="cta-buttons">
+                <a href="https://discord.gg/Wpng2bNP" class="btn btn-discord" target="_blank">
+                    <i class="fab fa-discord"></i> Join Discord
+                </a>
+                <a href="https://chat.whatsapp.com/DknlbHj4empFDlb3sBU0Gk" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Join WhatsApp
+                </a>
+                <a href="#register" class="btn btn-register">
+                    <i class="fas fa-user-plus"></i> Register Member
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">ABOUT CLAN</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>GOD OFFICIAL - Elite Point Blank Clan</h3>
+                <p>GOD OFFICIAL adalah clan Point Blank elite yang dibentuk dengan satu tujuan: mendominasi setiap kompetisi dan menjadi yang terbaik di arena e-sports. Kami adalah komunitas pemain berdedikasi yang menggabungkan skill individu luar biasa dengan kerja tim yang solid.</p>
+                <p>Visi kami adalah menciptakan lingkungan kompetitif namun solid, di mana setiap anggota bisa berkembang menjadi pemain terbaik dan meraih kemenangan bersama. Kami percaya bahwa kekuatan sejati terletak pada kekompakan dan strategi tim yang matang.</p>
+                <p>Dengan semangat "No Mercy", kami menghadapi setiap pertandingan dengan fokus maksimal dan tekad tak tergoyahkan. Bergabunglah dengan kami jika Anda memiliki passion yang sama untuk Point Blank dan siap untuk naik ke level berikutnya.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="GOD OFFICIAL Clan" class="clan-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="register">
+        <h2 class="section-title">REGISTER MEMBER</h2>
+        <div class="form-container">
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="nickname">Nickname PB</label>
+                    <input type="text" id="nickname" name="nickname" required placeholder="Masukkan nickname Point Blank">
+                </div>
+                <div class="form-group">
+                    <label for="id-pb">ID PB</label>
+                    <input type="text" id="id-pb" name="id-pb" required placeholder="Masukkan ID Point Blank">
+                </div>
+                <div class="form-group">
+                    <label for="rank">Rank</label>
+                    <select id="rank" name="rank" required>
+                        <option value="">Pilih Rank</option>
+                        <option value="Recruit">Recruit</option>
+                        <option value="Private">Private</option>
+                        <option value="Corporal">Corporal</option>
+                        <option value="Sergeant">Sergeant</option>
+                        <option value="Master Sergeant">Master Sergeant</option>
+                        <option value="2nd Lieutenant">2nd Lieutenant</option>
+                        <option value="1st Lieutenant">1st Lieutenant</option>
+                        <option value="Captain">Captain</option>
+                        <option value="Major">Major</option>
+                        <option value="Colonel">Colonel</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="age">Umur</label>
+                    <input type="number" id="age" name="age" min="12" max="50" required placeholder="Masukkan umur">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Pilih Role</option>
+                        <option value="Rusher">Rusher</option>
+                        <option value="Sniper">Sniper</option>
+                        <option value="Support">Support</option>
+                        <option value="All Role">All Role</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Pengalaman Bermain (dalam bulan)</label>
+                    <input type="number" id="experience" name="experience" min="1" required placeholder="Contoh: 12 (untuk 1 tahun)">
+                </div>
+                <button type="submit" class="submit-btn">SUBMIT REGISTRATION</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="community">
+        <h2 class="section-title">JOIN OUR COMMUNITY</h2>
+        <div class="community-text">
+            <p>Bergabunglah dengan komunitas GOD OFFICIAL untuk berinteraksi dengan sesama anggota clan, berdiskusi strategi, mengikuti turnamen internal, dan mendapatkan informasi terbaru tentang kegiatan clan.</p>
+            <p>Komunitas kami aktif 24/7 dengan sesi latihan rutin, scrim, dan event khusus. Bersama kita bangun tim yang solid dan tak terkalahkan!</p>
+        </div>
+        <div class="community-buttons">
+            <a href="https://discord.gg/Wpng2bNP" class="btn btn-discord pulse" target="_blank">
+                <i class="fab fa-discord"></i> Join Discord Community
+            </a>
+            <a href="https://chat.whatsapp.com/DknlbHj4empFDlb3sBU0Gk" class="btn btn-whatsapp pulse" target="_blank">
+                <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+            </a>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-media" id="social">
+        <h2 class="section-title">FOLLOW OUR SOCIAL MEDIA</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">Ikuti akun sosial media GOD OFFICIAL untuk update terbaru, highlight gameplay, dan konten eksklusif lainnya!</p>
+        <div class="social-icons">
+            <a href="https://discord.gg/Wpng2bNP" class="social-icon icon-discord" target="_blank">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="https://chat.whatsapp.com/DknlbHj4empFDlb3sBU0Gk" class="social-icon icon-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.tiktok.com/@caleey76" class="social-icon icon-tiktok" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.instagram.com/_god.official1?igsh=MXR1M2F2MDRwcnA4ZA==" class="social-icon icon-instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">GOD<span>OFFICIAL</span></div>
+            <div class="footer-social">
+                <a href="https://discord.gg/Wpng2bNP" target="_blank"><i class="fab fa-discord"></i></a>
+                <a href="https://chat.whatsapp.com/DknlbHj4empFDlb3sBU0Gk" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.tiktok.com/@caleey76" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/_god.official1?igsh=MXR1M2F2MDRwcnA4ZA==" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="copyright">
+                Copyright © 2023 GOD OFFICIAL. All rights reserved. | Point Blank Elite Clan
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Notification -->
+    <div class="notification" id="notification">
+        <h4>Registration Successful!</h4>
+        <p>Terima kasih telah mendaftar ke GOD OFFICIAL. Data Anda telah kami terima. Admin akan menghubungi Anda melalui WhatsApp atau Discord dalam waktu 1x24 jam.</p>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animation for Sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.about-text, .about-image, .form-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Registration Form Submission
+        const registrationForm = document.getElementById('registration-form');
+        const notification = document.getElementById('notification');
+        
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = {
+                nickname: document.getElementById('nickname').value,
+                idPB: document.getElementById('id-pb').value,
+                rank: document.getElementById('rank').value,
+                age: document.getElementById('age').value,
+                role: document.getElementById('role').value,
+                experience: document.getElementById('experience').value
+            };
+            
+            // In a real implementation, you would send this data to a server
+            console.log('Registration Data:', formData);
+            
+            // Show success notification
+            notification.classList.add('show');
+            
+            // Hide notification after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+            
+            // Reset form
+            registrationForm.reset();
+            
+            // Scroll to top of form
+            window.scrollTo({
+                top: document.getElementById('register').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add hover effects dynamically to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Parallax effect for hero background
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
+
+
